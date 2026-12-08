@@ -7,6 +7,16 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag("js",new Date());gtag("config","AW-18591910365");
 </script>
+<!-- Meta Pixel วัดผลแอดเฟซบุ๊ก -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1207245848399301');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1207245848399301&ev=PageView&noscript=1"/></noscript>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>พวงหรีดไฟ LED ให้เช่า ส่งฟรีทั่ว กทม. | DMK</title>
@@ -315,12 +325,17 @@ footer a{color:var(--gold2)}
 </nav>
 
 <script>
-/* นับคนกดโทร / กด LINE ในหน้าขาย ส่งเป็น Conversion ให้แอด Google */
+/* นับคนกดโทร / กด LINE ในหน้าขาย ส่งให้แอด Google + แอดเฟซบุ๊ก */
 document.addEventListener("click",function(e){
-  var a=e.target.closest&&e.target.closest("a[href]");if(!a||typeof gtag!=="function")return;
-  var h=a.getAttribute("href")||"";
-  if(h.indexOf("tel:")===0){gtag("event","conversion",{send_to:"AW-18591910365/pl80CKKt7ccdEN2TqKFF",value:1.0,currency:"THB"});}
-  else if(/lin.ee|line.me/.test(h)){gtag("event","conversion",{send_to:"AW-18591910365/tIZCCKWt7ccdEN2TqKFF",value:1.0,currency:"THB"});}
+  var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;
+  var h=a.getAttribute("href")||"", g=typeof gtag==="function", f=typeof fbq==="function";
+  if(h.indexOf("tel:")===0){
+    if(g)gtag("event","conversion",{send_to:"AW-18591910365/pl80CKKt7ccdEN2TqKFF",value:1.0,currency:"THB"});
+    if(f)fbq("track","Contact",{content_name:"call"});
+  }else if(/lin\.ee|line\.me/.test(h)){
+    if(g)gtag("event","conversion",{send_to:"AW-18591910365/tIZCCKWt7ccdEN2TqKFF",value:1.0,currency:"THB"});
+    if(f)fbq("track","Contact",{content_name:"line"});
+  }
 },true);
 </script>
 </body>
